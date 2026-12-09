@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="684" viewBox="0 0 1080 684" role="img" aria-labelledby="title desc">
+  <title id="title">홈랩 컨트롤 플레인 3대와 공통 API VIP</title>
+  <desc id="desc">Mac은 10.10.10.254:6443을 통해 VIP를 보유한 m80q-server의 API 서버에 접속한다. g3s와 rpi4-server도 VIP를 인계받을 수 있다. 세 장비는 각각 kube-vip, API 서버, 컨트롤러 매니저, 스케줄러, etcd, kubelet, containerd, Flannel, kube-proxy를 실행하는 구성이다. etcd 리더와 CoreDNS 두 개는 g3s에, Nginx는 m80q-server에 있다.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; fill: #172e42; }
+      .host { font-size: 25px; font-weight: 700; }
+      .address { font-size: 17px; fill: #456075; }
+      .component { font-size: 20px; font-weight: 500; }
+      .label { font-size: 16px; fill: #445d70; }
+      .badge { font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .route { font-size: 16px; font-weight: 600; text-anchor: middle; }
+      .rule { stroke: #dce4eb; stroke-width: 1.5; }
+    </style>
+    <marker id="active-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#087465"/>
+    </marker>
+    <marker id="standby-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="m1 1 5 3-5 3" fill="none" stroke="#718598" stroke-width="1.4"/>
+    </marker>
+    <!-- Coordinates for the following groups are relative to a single host card. -->
+    <g id="host-components">
+      <path d="M20 78H308 M20 134H308 M20 314H308 M20 405H308" class="rule"/>
+      <text x="21" y="114" class="component">kube-vip</text>
+      <text x="21" y="163" class="label">컨트롤 플레인 · 정적 Pod</text>
+      <text x="21" y="195" class="component">kube-apiserver</text>
+      <text x="21" y="224" class="component">kube-controller-manager</text>
+      <text x="21" y="253" class="component">kube-scheduler</text>
+      <text x="21" y="290" class="component">etcd</text>
+      <text x="21" y="343" class="label">노드 런타임 · 네트워크</text>
+      <text x="21" y="371" class="component">kubelet → containerd</text>
+      <text x="21" y="396" class="component">Flannel · kube-proxy</text>
+      <text x="21" y="435" class="label">촬영 당시 DNS · 앱 Pod</text>
+    </g>
+    <g id="standby-badge">
+      <rect x="197" y="91" width="110" height="32" rx="16" fill="#e8eef3"/>
+      <text x="252" y="113" class="badge">인계 후보</text>
+    </g>
+    <g id="follower-badge">
+      <rect x="197" y="268" width="110" height="31" rx="15" fill="#edf1f5"/>
+      <text x="252" y="290" class="badge">팔로워</text>
+    </g>
+  </defs>
+
+  <rect width="1080" height="684" rx="16" fill="#f3f6f9"/>
+
+  <!-- Only the solid route carries the captured API traffic. -->
+  <g fill="none" stroke-linejoin="round">
+    <path d="M276 60H401" stroke="#087465" stroke-width="3" marker-end="url(#active-arrow)"/>
+    <path d="M540 99V182" stroke="#087465" stroke-width="3" marker-end="url(#active-arrow)"/>
+    <path d="M537 121H185V182" stroke="#718598" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#standby-arrow)"/>
+    <path d="M543 121H895V182" stroke="#718598" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#standby-arrow)"/>
+  </g>
+  <rect x="93" y="36" width="183" height="49" rx="12" fill="white" stroke="#9babb8" stroke-width="1.5"/>
+  <text x="184.5" y="68" text-anchor="middle" class="component">Mac · kubectl</text>
+  <text x="338" y="48" class="route">HTTPS</text>
+  <rect x="408" y="19" width="264" height="80" rx="14" fill="#143b45"/>
+  <text x="540" y="48" text-anchor="middle" style="font-size:17px; fill:#cbebe4">공통 API VIP</text>
+  <text x="540" y="79" text-anchor="middle" style="font-size:23px; font-weight:700; fill:#fff">10.10.10.254:6443</text>
+  <text x="252" y="153" class="route">인계 시</text>
+  <text x="615" y="153" class="route" style="fill:#086d60">API 요청</text>
+  <text x="829" y="153" class="route">인계 시</text>
+
+  <g transform="translate(21 188)">
+    <rect width="328" height="476" rx="12" fill="#fff" stroke="#bbcbd6" stroke-width="1.5"/>
+    <text x="21" y="35" class="host">g3s</text>
+    <text x="21" y="61" class="address">10.10.10.40 · amd64</text>
+    <use xlink:href="#host-components"/>
+    <use xlink:href="#standby-badge"/>
+    <rect x="197" y="268" width="110" height="31" rx="15" fill="#ffebbf"/>
+    <text x="252" y="290" class="badge" style="fill:#714200">Raft 리더</text>
+    <text x="21" y="463" class="component">CoreDNS × 2</text>
+  </g>
+  <g transform="translate(376 188)">
+    <rect width="328" height="476" rx="12" fill="#fff" stroke="#087465" stroke-width="2.5"/>
+    <text x="21" y="35" class="host">m80q-server</text>
+    <text x="21" y="61" class="address">10.10.10.30 · amd64</text>
+    <use xlink:href="#host-components"/>
+    <rect x="197" y="91" width="110" height="32" rx="16" fill="#cceee4"/>
+    <text x="252" y="113" class="badge" style="fill:#065e51">VIP 보유</text>
+    <use xlink:href="#follower-badge"/>
+    <text x="21" y="463" class="component">web-test · Nginx × 1</text>
+  </g>
+  <g transform="translate(731 188)">
+    <rect width="328" height="476" rx="12" fill="#fff" stroke="#bbcbd6" stroke-width="1.5"/>
+    <text x="21" y="35" class="host">rpi4-server</text>
+    <text x="21" y="61" class="address">10.10.10.50 · arm64</text>
+    <use xlink:href="#host-components"/>
+    <use xlink:href="#standby-badge"/>
+    <use xlink:href="#follower-badge"/>
+    <text x="21" y="463" class="component">해당 Pod 없음</text>
+  </g>
+</svg>
