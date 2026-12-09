@@ -290,4 +290,3 @@ kubectl -n kube-system exec etcd-m80q-server -- etcdctl \
 - **세 대가 모두 컨트롤 플레인인데 Nginx는 어디서 실행될까?** 초기화와 가입 설정에 `taints: []`를 지정해 일반 Pod도 배치할 수 있게 했다. 실제로 스케줄러가 Nginx를 배정한 곳은 `m80q-server`였고, CoreDNS 복제본 두 개는 `g3s` 한 대에 모여 있었다. 복제본 수와 배치 위치는 각각 확인해야 한다.
 - **VIP Lease의 15초는 어떤 시간일까?** 보유자가 갱신하는 Lease의 유효 시간이다. 실제 API 중단 시간을 측정하려면 VIP로 요청을 반복하면서 보유자 변경 전후의 마지막 성공과 첫 복구 응답을 기록해야 한다. 완료 화면에는 촬영 시점까지의 전환 횟수가 남아 있다.
 - **`--upload-certs`의 2시간이 지나면 기존 노드도 영향을 받을까?** 2시간은 새 컨트롤 플레인에 인증서를 전달하기 위해 올린 Secret의 기본 보관 시간이다. 이미 합류한 노드는 로컬 인증서를 사용한다. 나중에 컨트롤 플레인을 추가할 때는 인증서 묶음을 다시 업로드해 새 키로 가입시킨다. [kubeadm 인증서 공유](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/)
-# kubeadm-cluster-start
